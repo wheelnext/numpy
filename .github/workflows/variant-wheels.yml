@@ -25,16 +25,14 @@ jobs:
     runs-on: ${{ matrix.plat }}
     strategy:
       matrix:
+        plat: [ubuntu-24.04]
         python: ["3.14", "3.15"]
         include:
-          - plat: ubuntu-latest
-            blas: openblas64
+          - blas: openblas64
             x86_64: v3
-          - plat: ubuntu-latest
-            blas: openblas64
+          - blas: openblas64
             x86_64: v4
-          - plat: ubuntu-latest
-            blas: mkl
+          - blas: mkl
             x86_64: v4
 
     steps:
@@ -69,7 +67,7 @@ jobs:
       matrix:
         python: ["3.14", "3.15"]
         include:
-          - plat: ubuntu-latest
+          - plat: ubuntu-24.04-arm
             blas: openblas64
             aarch64: armv8.6a
           - plat: macos-latest
