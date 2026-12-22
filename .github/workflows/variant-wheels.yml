@@ -28,7 +28,7 @@ jobs:
         blas: [openblas64, mkl]
         x86_64: [v3, v4]
         plat: [ubuntu-24.04]
-        python: ["3.14", "3.15"]
+        python: ["3.14", "3.15", "3.15t"]
         exclude:
           - blas: mkl
             x86_64: v3
@@ -66,7 +66,7 @@ jobs:
         plat: [ubuntu-24.04-arm, macos-latest]
         blas: [openblas64, accelerate]
         aarch64: [armv8.6a]
-        python: ["3.14", "3.15"]
+        python: ["3.14", "3.15", "3.15t"]
         exclude:
           - plat: ubuntu-24.04-arm
             blas: accelerate
@@ -88,6 +88,7 @@ jobs:
         env:
           PLAT: linux_aarch64
           BLAS: ${{ matrix.blas }}
+          AARCH64: ${{ matrix.aarch64 }}
         run: bash build-variants.sh -Csetup-args=-Duse-ilp64=true -Csetup-args=-Dmkl-threading=iomp -Ccompile-args=-v
 
       - uses: actions/upload-artifact@v4
