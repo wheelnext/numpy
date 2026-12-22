@@ -5,7 +5,7 @@ if aarch64_variant != ''
   if aarch64_variant in ['8a', '8.1a']
     CPU_CONF_BASELINE = 'min'
     CPU_CONF_DISPATCH = ''
-  elif aarch64_variant in ['8.2a', '8.3a', '8.4a', '8.5a', '9.0a']
+  elif aarch64_variant in ['8.2a', '8.3a', '8.4a', '8.5a', '8.6a', '9.0a', '9.1a', '9.2a']
     CPU_CONF_BASELINE = 'min'
     # 8.2-A introduces these instruction sets as "optional"
     CPU_CONF_DISPATCH = 'max'
