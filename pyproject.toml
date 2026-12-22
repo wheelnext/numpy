@@ -134,7 +134,7 @@ x86_64 = {level = ["v3"]}
 
 [variant.variants."armv8.6a_openblas64"]
 blas_lapack = {provider = ["openblas64"]}
-aarch64 = {version = ["armv8.6a"]}
+aarch64 = {version = ["8.6a"]}
 
 [variant.variants.mkl]
 blas_lapack = {provider = ["mkl"]}
