@@ -111,14 +111,12 @@ namespace = ["x86_64", "aarch64", "blas_lapack"]
 
 [variant.providers.aarch64]
 requires = ["aarch64-variant-provider"]
-plugin-api = "aarch64_variant_provider.plugin:AArch64Plugin"
 
 [variant.providers.blas_lapack]
 build-requires = ["blas-lapack-variant-provider"]
 
 [variant.providers.x86_64]
 requires = ["x86_64-variant-provider"]
-plugin-api = "x86_64_variant_provider.plugin:X8664Plugin"
 
 [variant.variants.accelerate]
 blas_lapack = {provider = ["accelerate"]}
