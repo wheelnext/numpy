@@ -15,9 +15,9 @@ fi
 
 # Install OpenBLAS from scipy-openblas32|64
 if [[ "$INSTALL_OPENBLAS" = "true" ]] ; then
-    # By default, use scipy-openblas64
+    # By default, use scipy-openblas32
     # On 32-bit platforms and on win-arm64, use scipy-openblas32
-    OPENBLAS=openblas64
+    OPENBLAS=openblas32
     # Possible values for RUNNER_ARCH in GitHub Actions are: X86, X64, ARM, or ARM64
     if [[ $RUNNER_ARCH == "X86" || $RUNNER_ARCH == "ARM" ]] ; then
         OPENBLAS=openblas32
@@ -32,7 +32,12 @@ if [[ "$INSTALL_OPENBLAS" = "true" ]] ; then
     echo pkgconf_path is $pkgconf_path, OPENBLAS is ${OPENBLAS}
     rm -rf $pkgconf_path
     mkdir -p $pkgconf_path
-    python -m pip install -r $PROJECT_DIR/requirements/ci_requirements.txt
+    if [[ ${BLAS} == openblas64 ]]; then
+        OPENBLAS=openblas64
+        python -m pip install -r $PROJECT_DIR/requirements/ci_requirements.txt
+    else
+        python -m pip install -r $PROJECT_DIR/requirements/ci32_requirements.txt
+    fi
     python -c "import scipy_${OPENBLAS}; print(scipy_${OPENBLAS}.get_pkg_config())" > $pkgconf_path/scipy-openblas.pc
 
     # Copy scipy-openblas DLL's to a fixed location so we can point delvewheel
