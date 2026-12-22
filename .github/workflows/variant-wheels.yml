@@ -25,6 +25,8 @@ jobs:
     runs-on: ${{ matrix.plat }}
     strategy:
       matrix:
+        blas: [openblas64, mkl]
+        x86_64: [v3, v4]
         plat: [ubuntu-24.04]
         python: ["3.14", "3.15"]
         include:
@@ -65,14 +67,15 @@ jobs:
     runs-on: ${{ matrix.plat }}
     strategy:
       matrix:
+        plat: [ubuntu-24.04-arm, macos-latest]
+        blas: [openblas64, accelerate]
+        aarch64: [armv8.6a]
         python: ["3.14", "3.15"]
         include:
           - plat: ubuntu-24.04-arm
             blas: openblas64
-            aarch64: armv8.6a
           - plat: macos-latest
             blas: accelerate
-            aarch64: armv8.6a
 
     steps:
       - name: Checkout numpy
