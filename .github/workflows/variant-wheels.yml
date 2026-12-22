@@ -27,19 +27,17 @@ jobs:
       # Ensure that a wheel builder finishes even if another fails
       fail-fast: false
       matrix:
-        blas: [openblas, accelerate, mkl]
-        python: ["3.12", "3.13", "3.14", "3.15-dev"]
-#        x86_64: [v1, v2, v3, v4]
-        plat: [ubuntu-22.04, macos-15-intel]
+        python: ["3.14", "3.15"]
         include:
-          - plat: ubuntu-22.04
+          - plat: ubuntu-latest
+            blas: openblas64
+            x86_64: v3
+          - plat: ubuntu-latest
+            blas: openblas64
+            x86_64: v4
+          - plat: ubuntu-latest
             blas: mkl
             x86_64: v4
-        exclude:
-          - plat: ubuntu-22.04
-            blas: accelerate
-          - plat: macos-15-intel
-            blas: mkl
 
     steps:
       - name: Checkout numpy
@@ -71,13 +69,14 @@ jobs:
     runs-on: ${{ matrix.plat }}
     strategy:
       matrix:
-        blas: [openblas, accelerate]
-        python: ["3.12", "3.13", "3.14", "3.15-dev"]
-        #aarch64: ["8a", "8.1a", "8.2a", "8.3a", "8.4a", "8.5a"]
-        plat: [ubuntu-22.04-arm, macos-14]
-        exclude:
-          - plat: ubuntu-22.04-arm
+        python: ["3.14", "3.15"]
+        include:
+          - plat: ubuntu-latest
+            blas: openblas64
+            aarch64: armv8.6a
+          - plat: macos-latest
             blas: accelerate
+            aarch64: armv8.6a
 
     steps:
       - name: Checkout numpy
