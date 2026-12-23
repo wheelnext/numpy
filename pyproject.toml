@@ -82,6 +82,8 @@ license-files = [
 # just not in Core Metadata and in the .dist-info directory.
 
 dependencies = [
+    'scipy-openblas; "blas_lapack::provider::openblas" in variant_properties',
+    'scipy-openblas64; "blas_lapack::provider::openblas64" in variant_properties',
     'mkl; "blas_lapack::provider::mkl" in variant_properties',
 ]
 
