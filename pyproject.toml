@@ -132,11 +132,11 @@ x86_64 = {level = ["v3"]}
 
 [variant.variants.x8664v4_openblas64]
 blas_lapack = {provider = ["openblas64"]}
-x86_64 = {level = ["v3"]}
+x86_64 = {level = ["v4"]}
 
 [variant.variants."armv8.6a_accelerate"]
 blas_lapack = {provider = ["accelerate"]}
-aarch64 = {version = ["8.6a"]}
+arch64 = {version = ["8.6a"]}
 
 [variant.variants."armv8.6a_openblas64"]
 blas_lapack = {provider = ["openblas64"]}
