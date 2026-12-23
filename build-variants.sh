@@ -9,6 +9,7 @@ LABEL=${BLAS:-openblas}
 case ${BLAS:-openblas} in
 	openblas|openblas64)
 		export INSTALL_OPENBLAS=true
+		export LDFLAGS="$LDFLAGS -Wl,-rpath,\$ORIGIN/../../scipy_${BLAS}/lib"
 		;;
 	mkl)
 		pip install mkl-devel
