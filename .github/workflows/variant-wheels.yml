@@ -97,6 +97,7 @@ jobs:
           path: wheelhouse/*.whl
           if-no-files-found: error
           compression-level: 0
+          archive: false
 
   combine_artifacts:
     name: Combine artifacts
@@ -110,3 +111,4 @@ jobs:
           path: "*/*.whl"
           if-no-files-found: error
           compression-level: 0
+          archive: false
